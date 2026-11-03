@@ -25,7 +25,7 @@
                         <li><a href="#container-experimento" id="nav-equipe">Equipe de Projeto</a></li>
                         <li><a href="#" id="nav-forum" onclick="event.preventDefault(); alert('O Fórum Interativo está em fase de estruturação e será liberado em breve!');">Fórum Interativo</a></li>
                         <li><a href="#container-experimento" id="nav-contato">Contato & Suporte</a></li>
-                        <li><a href="https://www.youtube.com/watch?v=H-7FsUDOrvE" target="_blank" id="nav-youtube">Canal no YouTube</a></li>
+                        <li><a href="https://www.youtube.com/watch?v=mXNqyiNVJKo" target="_blank" id="nav-youtube">Canal no YouTube</a></li>
                         <li><a href="#container-experimento" id="nav-guia-tecnico">Guia Técnico de Utilização</a></li>
                         <li><a href="#gatilho-colecao" id="nav-colecao">Coleção de Experimentos</a></li>
                         <li><a href="#ferramentas" id="nav-ferramentas">Ferramentas de Análise & Pesquisa</a></li>
@@ -97,12 +97,12 @@
                     <div class="youtube-info">
                         <h2 class="section-title">Nosso Canal no YouTube</h2>
                         <p>Acompanhe as produções audiovisuais da nossa equipe. Disponibilizamos conteúdos voltados à aprendizagem e investigação científica relacionados à experimentação em Psicologia, incluindo tutoriais para a utilização das ferramentas, aplicação de experimentos e análise de dados estatísticos, trabalhos em andamento e outros assuntos de interesse.</p>
-                        <a href="https://www.youtube.com/watch?v=H-7FsUDOrvE" target="_blank" class="main-youtube-link">Visitar Canal Oficial →</a>
+                        <a href="https://www.youtube.com/watch?v=mXNqyiNVJKo" target="_blank" class="main-youtube-link">Visitar Canal Oficial →</a>
                     </div>
                     <div class="youtube-video-side">
                         <div class="video-container">
                             <iframe 
-                                src="https://www.youtube.com/embed/H-7FsUDOrvE" 
+                                src="https://www.youtube.com/embed/mXNqyiNVJKo" 
                                 title="Matéria Institucional UEMG - Destaque do Canal" 
                                 frameborder="0" 
                                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
@@ -113,20 +113,42 @@
                 </div>
             </section>
 
-            <!-- EVENTOS E PRODUÇÕES: banners institucionais em colunas -->
+            <!-- EVENTOS E PRODUÇÕES: duas colunas independentes -->
             <section id="eventos-producoes" class="eventos-producoes-section">
                 <h2 class="section-title">Eventos e Produções</h2>
                 <div class="eventos-producoes-grid">
-                    <article class="evento-card">
-                        <a class="evento-banner-link" href="https://www.even3.com.br/cbnv2026-757167/" target="_blank" rel="noopener noreferrer" aria-label="Saiba mais sobre o Congresso Brasileiro de Neurociências da Visão">
-                            <img src="Imagens/eventos/neurocienciadavisao.png" alt="Banner do Congresso Brasileiro de Neurociências da Visão" loading="lazy">
-                        </a>
-                    </article>
-                    <article class="evento-card">
-                        <a class="evento-banner-link" href="https://www.uemg.br/pesquisa/seminarios" target="_blank" rel="noopener noreferrer" aria-label="Saiba mais sobre o 28º Seminário de Pesquisa & Extensão UEMG">
-                            <img src="Imagens/eventos/seminariopesquisaeextensao.png" alt="Banner do 28º Seminário de Pesquisa & Extensão UEMG" loading="lazy">
-                        </a>
-                    </article>
+                    <section class="eventos-coluna" aria-labelledby="titulo-coluna-eventos">
+                        <h3 id="titulo-coluna-eventos" class="eventos-producoes-subtitulo">Eventos</h3>
+                        <div class="eventos-lista">
+                            <article class="evento-card">
+                                <a class="evento-banner-link" href="https://www.even3.com.br/cbnv2026-757167/" target="_blank" rel="noopener noreferrer" aria-label="Saiba mais sobre o Congresso Brasileiro de Neurociências da Visão">
+                                    <img src="Imagens/eventos/neurocienciadavisao.png" alt="Banner do Congresso Brasileiro de Neurociências da Visão" loading="lazy">
+                                </a>
+                            </article>
+                            <article class="evento-card">
+                                <a class="evento-banner-link" href="https://www.uemg.br/pesquisa/seminarios" target="_blank" rel="noopener noreferrer" aria-label="Saiba mais sobre o 28º Seminário de Pesquisa & Extensão UEMG">
+                                    <img src="Imagens/eventos/seminariopesquisaeextensao.png" alt="Banner do 28º Seminário de Pesquisa & Extensão UEMG" loading="lazy">
+                                </a>
+                            </article>
+                        </div>
+                    </section>
+
+                    <section class="producoes-coluna" aria-labelledby="titulo-coluna-producoes">
+                        <h3 id="titulo-coluna-producoes" class="eventos-producoes-subtitulo">Produções</h3>
+                        <div class="producoes-carrossel" data-producoes-carrossel aria-label="Carrossel de produções da equipe">
+                            <div class="producoes-carrossel-trilho" data-producoes-trilho>
+                                <div class="producao-vazia">
+                                    <span class="producao-vazia-icone" aria-hidden="true">✦</span>
+                                    <p>Em breve, reuniremos aqui artigos, vídeos e outras produções da equipe.</p>
+                                </div>
+                            </div>
+                            <div class="producoes-controles" data-producoes-controles hidden>
+                                <button type="button" class="producao-seta" data-producao-anterior aria-label="Produção anterior">‹</button>
+                                <div class="producao-pontos" data-producao-pontos aria-label="Selecionar produção"></div>
+                                <button type="button" class="producao-seta" data-producao-proxima aria-label="Próxima produção">›</button>
+                            </div>
+                        </div>
+                    </section>
                 </div>
             </section>
 
@@ -295,9 +317,15 @@
         <div class="container" style="padding: 0;">
             <div class="rodape-apoio">
                 <span>Apoio:</span>
-                <img src="Imagens/logo.uemg2.jpg" alt="Logo UEMG" class="logo-apoio" />
-                <img src="Imagens/cnpq.logo.jpg" alt="Logo CNPq" class="logo-apoio" />
-                <img src="Imagens/fapemig.logo.jpg" alt="Logo FAPEMIG" class="logo-apoio" />
+                <a href="https://www.uemg.br/" target="_blank" rel="noopener noreferrer" aria-label="Visitar o site da UEMG">
+                    <img src="Imagens/logo.uemg2.jpg" alt="Logo UEMG" class="logo-apoio" />
+                </a>
+                <a href="https://www.gov.br/cnpq/pt-br" target="_blank" rel="noopener noreferrer" aria-label="Visitar o site do CNPq">
+                    <img src="Imagens/cnpq.logo.jpg" alt="Logo CNPq" class="logo-apoio" />
+                </a>
+                <a href="https://fapemig.br/" target="_blank" rel="noopener noreferrer" aria-label="Visitar o site da FAPEMIG">
+                    <img src="Imagens/fapemig.logo.jpg" alt="Logo FAPEMIG" class="logo-apoio" />
+                </a>
             </div>
             <p>© Grupo de Pesquisa e Extensão em Psicologia Experimental e Cognitiva. Todos os direitos reservados.</p>
             <p>Universidade do Estado de Minas Gerais</p>

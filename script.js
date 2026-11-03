@@ -429,6 +429,45 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    // CARROSSEL DE PRODUÇÕES: preparado para receber imagens com links externos.
+    document.querySelectorAll('[data-producoes-carrossel]').forEach((carrossel) => {
+        const trilho = carrossel.querySelector('[data-producoes-trilho]');
+        const controles = carrossel.querySelector('[data-producoes-controles]');
+        const anterior = carrossel.querySelector('[data-producao-anterior]');
+        const proxima = carrossel.querySelector('[data-producao-proxima]');
+        const pontos = carrossel.querySelector('[data-producao-pontos]');
+        if (!trilho || !controles || !anterior || !proxima || !pontos) return;
+
+        const slides = Array.from(trilho.querySelectorAll('.producao-slide'));
+        if (slides.length < 2) return;
+
+        controles.hidden = false;
+        slides.forEach((slide, indice) => {
+            const ponto = document.createElement('button');
+            ponto.type = 'button';
+            ponto.className = 'producao-ponto';
+            ponto.setAttribute('aria-label', `Ir para a produção ${indice + 1}`);
+            ponto.addEventListener('click', () => {
+                trilho.scrollTo({ left: slides[indice].offsetLeft - trilho.offsetLeft, behavior: 'smooth' });
+            });
+            pontos.appendChild(ponto);
+        });
+
+        const atualizarControles = () => {
+            const indiceAtual = Math.round(trilho.scrollLeft / trilho.clientWidth);
+            anterior.disabled = indiceAtual <= 0;
+            proxima.disabled = indiceAtual >= slides.length - 1;
+            Array.from(pontos.children).forEach((ponto, indice) => {
+                ponto.setAttribute('aria-current', indice === indiceAtual ? 'true' : 'false');
+            });
+        };
+
+        anterior.addEventListener('click', () => trilho.scrollBy({ left: -trilho.clientWidth, behavior: 'smooth' }));
+        proxima.addEventListener('click', () => trilho.scrollBy({ left: trilho.clientWidth, behavior: 'smooth' }));
+        trilho.addEventListener('scroll', atualizarControles, { passive: true });
+        atualizarControles();
+    });
+
     // EVENTO: Expandir/Recolher a Coleção de Experimentos
     const gatilhoColecao = document.getElementById('gatilho-colecao');
 
